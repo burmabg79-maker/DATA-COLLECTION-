@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://unpkg.com/survey-core@latest/survey.core.min.js"></script>
+  <script src="https://unpkg.com/survey-js-ui@latest/survey-js-ui.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/survey-core/defaultV2.min.css">
+</head>
+<body>
+  <div id="surveyContainer"></div>
+
+  <script>
+    const surveyJson = YOUR_JSON_HERE;
+
+    const survey = new Survey.Model(surveyJson);
+    survey.onComplete.add(function (sender) {
+      console.log(sender.data);
+      alert("Vielen Dank für Ihre Teilnahme!");
+    });
+
+    survey.render("surveyContainer");
+  </script>
+</body>
+</html>
